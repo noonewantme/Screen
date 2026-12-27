@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watcher</title>
+<style>body{font-family:sans-serif;text-align:center;padding:20px}video{width:100%;border:2px solid #1565c0}#keys{background:#111;color:#0f0;font-family:monospace;padding:10px;text-align:left;min-height:60px}</style></head>
+<body>
+<video id="v" autoplay playsinline></video>
+<h3>ተጫኑ ቁልፎች፦</h3><div id="keys"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+window.onload=()=>{ setTimeout(()=>{
+  const peer=new Peer();
+  peer.on('open',()=>{
+    const room=(location.hash.replace('#','')||'r1');
+    peer.on('call',call=>{ call.answer(); call.on('stream',st=>{ document.getElementById('v').srcObject=st; }); });
+    peer.connect(room);
+    peer.on('connection',conn=>{
+      conn.on('data',d=>{ if(d.type==='key'){ document.getElementById('keys').textContent+=d.v; } });
+    });
+  });
+},1200); };
+</script>
+</body>
+</html>
